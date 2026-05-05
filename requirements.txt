@@ -1,0 +1,7 @@
+openai
+networkx
+pandas
+python-dotenv
+tqdm
+pydantic
+numpy

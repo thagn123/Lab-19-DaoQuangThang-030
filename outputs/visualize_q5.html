@@ -1,0 +1,127 @@
+<html>
+    <head>
+        <meta charset="utf-8">
+        
+            <script src="lib/bindings/utils.js"></script>
+            <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/dist/vis-network.min.css" integrity="sha512-WgxfT5LWjfszlPHXRmBWHkV2eceiWTOBvrKCNbdgDYTHrT2AeLCGbF4sZlZw3UMN3WtL0tGUoIAKsu8mllg/XA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+            <script src="https://cdnjs.cloudflare.com/ajax/libs/vis-network/9.1.2/dist/vis-network.min.js" integrity="sha512-LnvoEWDFrqGHlHmDD2101OrLcbsfkrzoSpvtSQtxK3RMnRV0eOkhhBN2dXHKRrUU8p2DGRTk35n4O8nWSVe1mQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+            
+        
+<center>
+<h1>Graph for Q5: Lí trưởng trong làng Đông Xá đóng vai trò gì?</h1>
+</center>
+
+<!-- <link rel="stylesheet" href="../node_modules/vis/dist/vis.min.css" type="text/css" />
+<script type="text/javascript" src="../node_modules/vis/dist/vis.js"> </script>-->
+        <link
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          integrity="sha384-eOJMYsd53ii+scO/bJGFsiCZc+5NDVN2yr8+0RDqr0Ql0h+rP48ckxlpbzKgwra6"
+          crossorigin="anonymous"
+        />
+        <script
+          src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0-beta3/dist/js/bootstrap.bundle.min.js"
+          integrity="sha384-JEW9xMcG8R+pH31jmWH6WWP0WintQrMb4s7ZOdauHnUtxwoG2vI5DkLtS3qm9Ekf"
+          crossorigin="anonymous"
+        ></script>
+
+
+        <center>
+          <h1>Graph for Q5: Lí trưởng trong làng Đông Xá đóng vai trò gì?</h1>
+        </center>
+        <style type="text/css">
+
+             #mynetwork {
+                 width: 100%;
+                 height: 600px;
+                 background-color: #ffffff;
+                 border: 1px solid lightgray;
+                 position: relative;
+                 float: left;
+             }
+
+             
+
+             
+
+             
+        </style>
+    </head>
+
+
+    <body>
+        <div class="card" style="width: 100%">
+            
+            
+            <div id="mynetwork" class="card-body"></div>
+        </div>
+
+        
+        
+
+        <script type="text/javascript">
+
+              // initialize global variables.
+              var edges;
+              var nodes;
+              var allNodes;
+              var allEdges;
+              var nodeColors;
+              var originalNodes;
+              var network;
+              var container;
+              var options, data;
+              var filter = {
+                  item : '',
+                  property : '',
+                  value : []
+              };
+
+              
+
+              
+
+              // This method is responsible for drawing the graph, returns the drawn network
+              function drawGraph() {
+                  var container = document.getElementById('mynetwork');
+
+                  
+
+                  // parsing and collecting nodes and edges from the python
+                  nodes = new vis.DataSet([{"color": "#97C2FC", "id": "m\u1ee5 ngh", "label": "m\u1ee5 ngh", "shape": "dot", "title": "m\u1ee5 ngh"}, {"color": "#97C2FC", "id": "d\u1eadu", "label": "d\u1eadu", "shape": "dot", "title": "d\u1eadu"}, {"color": "#97C2FC", "id": "the dog was bought in l\u1ea7u cai", "label": "the dog was bought in l\u1ea7u cai", "shape": "dot", "title": "the dog was bought in l\u1ea7u cai"}, {"color": "#97C2FC", "id": "g\u00ec n\u1eefa", "label": "g\u00ec n\u1eefa", "shape": "dot", "title": "g\u00ec n\u1eefa"}, {"color": "#97C2FC", "id": "ch\u00e1o", "label": "ch\u00e1o", "shape": "dot", "title": "ch\u00e1o"}, {"color": "#97C2FC", "id": "h\u00e0ng x\u00f3m", "label": "h\u00e0ng x\u00f3m", "shape": "dot", "title": "h\u00e0ng x\u00f3m"}, {"color": "#97C2FC", "id": "nh\u1eefng gi\u1ecdt n\u01b0\u1edbc m\u1eaft", "label": "nh\u1eefng gi\u1ecdt n\u01b0\u1edbc m\u1eaft", "shape": "dot", "title": "nh\u1eefng gi\u1ecdt n\u01b0\u1edbc m\u1eaft"}, {"color": "#97C2FC", "id": "th\u1eb1ng d\u1ea7n", "label": "th\u1eb1ng d\u1ea7n", "shape": "dot", "title": "th\u1eb1ng d\u1ea7n"}, {"color": "#97C2FC", "id": "con ch\u00f3 c\u00e1i", "label": "con ch\u00f3 c\u00e1i", "shape": "dot", "title": "con ch\u00f3 c\u00e1i"}, {"color": "#97C2FC", "id": "\u1ea5y v\u1ec1 \u0111\u00e2y v\u1edbi em", "label": "\u1ea5y v\u1ec1 \u0111\u00e2y v\u1edbi em", "shape": "dot", "title": "\u1ea5y v\u1ec1 \u0111\u00e2y v\u1edbi em"}, {"color": "#97C2FC", "id": "m\u00ecnh \u0111\u00e3 n\u00f3i d\u1ed1i tr\u1ebb con", "label": "m\u00ecnh \u0111\u00e3 n\u00f3i d\u1ed1i tr\u1ebb con", "shape": "dot", "title": "m\u00ecnh \u0111\u00e3 n\u00f3i d\u1ed1i tr\u1ebb con"}, {"color": "#97C2FC", "id": "h\u1ec5 c \u1ee5 ngh\u0129 b\u1eb1ng l\u00f2ng \u0111\u1ec3 cho ch\u1ecb con v\u1ec1 nh\u00e0 v\u00e0i h\u00f4m", "label": "h\u1ec5 c \u1ee5 ngh\u0129 b\u1eb1ng l\u00f2ng \u0111\u1ec3 cho ch\u1ecb con v\u1ec1 nh\u00e0 v\u00e0i h\u00f4m", "shape": "dot", "title": "h\u1ec5 c \u1ee5 ngh\u0129 b\u1eb1ng l\u00f2ng \u0111\u1ec3 cho ch\u1ecb con v\u1ec1 nh\u00e0 v\u00e0i h\u00f4m"}, {"color": "#97C2FC", "id": "th\u1eb1ng d\u1ea7n ng\u1ed3i coi c\u00e1i t\u1ec9u", "label": "th\u1eb1ng d\u1ea7n ng\u1ed3i coi c\u00e1i t\u1ec9u", "shape": "dot", "title": "th\u1eb1ng d\u1ea7n ng\u1ed3i coi c\u00e1i t\u1ec9u"}, {"color": "#97C2FC", "id": "d\u00e2y x\u00edch l\u00f4i con ch\u00f3 c\u00e1i", "label": "d\u00e2y x\u00edch l\u00f4i con ch\u00f3 c\u00e1i", "shape": "dot", "title": "d\u00e2y x\u00edch l\u00f4i con ch\u00f3 c\u00e1i"}, {"color": "#97C2FC", "id": "hai \u00f4ng", "label": "hai \u00f4ng", "shape": "dot", "title": "hai \u00f4ng"}, {"color": "#97C2FC", "id": "\u0111\u1ed1i l\u00fd s\u1ef1 v\u1edbi c\u00e1c \u00f4ng", "label": "\u0111\u1ed1i l\u00fd s\u1ef1 v\u1edbi c\u00e1c \u00f4ng", "shape": "dot", "title": "\u0111\u1ed1i l\u00fd s\u1ef1 v\u1edbi c\u00e1c \u00f4ng"}, {"color": "#97C2FC", "id": "ti\u1ec1n h\u00e0ng \u0111\u1ed9i", "label": "ti\u1ec1n h\u00e0ng \u0111\u1ed9i", "shape": "dot", "title": "ti\u1ec1n h\u00e0ng \u0111\u1ed9i"}, {"color": "#97C2FC", "id": "\u0111\u00e0n ch\u00f3 con", "label": "\u0111\u00e0n ch\u00f3 con", "shape": "dot", "title": "\u0111\u00e0n ch\u00f3 con"}, {"color": "#97C2FC", "id": "b\u1ed1n con ch\u00f3 con \u0111\u1ec1u bi\u1ebft \u0103n", "label": "b\u1ed1n con ch\u00f3 con \u0111\u1ec1u bi\u1ebft \u0103n", "shape": "dot", "title": "b\u1ed1n con ch\u00f3 con \u0111\u1ec1u bi\u1ebft \u0103n"}, {"color": "#97C2FC", "id": "c\u1ea3 con l\u1eabn ch\u00f3 v\u00e0 hai g\u00e1nh khoai", "label": "c\u1ea3 con l\u1eabn ch\u00f3 v\u00e0 hai g\u00e1nh khoai", "shape": "dot", "title": "c\u1ea3 con l\u1eabn ch\u00f3 v\u00e0 hai g\u00e1nh khoai"}, {"color": "#97C2FC", "id": "tru tr\u00e9o", "label": "tru tr\u00e9o", "shape": "dot", "title": "tru tr\u00e9o"}, {"color": "#97C2FC", "id": "in response to d\u1ea7n", "label": "in response to d\u1ea7n", "shape": "dot", "title": "in response to d\u1ea7n"}, {"color": "#97C2FC", "id": "s\u1ea7u th\u1ea3m", "label": "s\u1ea7u th\u1ea3m", "shape": "dot", "title": "s\u1ea7u th\u1ea3m"}, {"color": "#97C2FC", "id": "hai c\u1ee5", "label": "hai c\u1ee5", "shape": "dot", "title": "hai c\u1ee5"}, {"color": "#97C2FC", "id": "t\u00fang qu\u00e1", "label": "t\u00fang qu\u00e1", "shape": "dot", "title": "t\u00fang qu\u00e1"}, {"color": "#97C2FC", "id": "\u0111\u1ee9a con g\u00e1i", "label": "\u0111\u1ee9a con g\u00e1i", "shape": "dot", "title": "\u0111\u1ee9a con g\u00e1i"}, {"color": "#97C2FC", "id": "d\u01b0\u1edbi m\u1ed9t g\u1ed1c b\u00e0ng", "label": "d\u01b0\u1edbi m\u1ed9t g\u1ed1c b\u00e0ng", "shape": "dot", "title": "d\u01b0\u1edbi m\u1ed9t g\u1ed1c b\u00e0ng"}, {"color": "#97C2FC", "id": "quan h\u1ecfi \u0111\u1ebfn", "label": "quan h\u1ecfi \u0111\u1ebfn", "shape": "dot", "title": "quan h\u1ecfi \u0111\u1ebfn"}, {"color": "#97C2FC", "id": "c\u1eeda c\u00f4ng", "label": "c\u1eeda c\u00f4ng", "shape": "dot", "title": "c\u1eeda c\u00f4ng"}, {"color": "#97C2FC", "id": "c\u00f4 ta", "label": "c\u00f4 ta", "shape": "dot", "title": "c\u00f4 ta"}, {"color": "#97C2FC", "id": "con", "label": "con", "shape": "dot", "title": "con"}, {"color": "#97C2FC", "id": "\u0111\u00f4ng x\u00e1", "label": "\u0111\u00f4ng x\u00e1", "shape": "dot", "title": "\u0111\u00f4ng x\u00e1"}, {"color": "#97C2FC", "id": "\u0111o\u00e0i th\u00f4n", "label": "\u0111o\u00e0i th\u00f4n", "shape": "dot", "title": "\u0111o\u00e0i th\u00f4n"}, {"color": "#97C2FC", "id": "bi\u00ean l\u1ec7nh", "label": "bi\u00ean l\u1ec7nh", "shape": "dot", "title": "bi\u00ean l\u1ec7nh"}, {"color": "#97C2FC", "id": "ngh\u0129", "label": "ngh\u0129", "shape": "dot", "title": "ngh\u0129"}, {"color": "#97C2FC", "id": "l\u00fd tr\u01b0\u1edfng \u0111\u00f4ng x\u00e1", "label": "l\u00fd tr\u01b0\u1edfng \u0111\u00f4ng x\u00e1", "shape": "dot", "title": "l\u00fd tr\u01b0\u1edfng \u0111\u00f4ng x\u00e1"}, {"color": "#97C2FC", "id": "cai l\u1ec7", "label": "cai l\u1ec7", "shape": "dot", "title": "cai l\u1ec7"}, {"color": "#97C2FC", "id": "n\u1ebfp nh\u00e0 tranh", "label": "n\u1ebfp nh\u00e0 tranh", "shape": "dot", "title": "n\u1ebfp nh\u00e0 tranh"}, {"color": "#97C2FC", "id": "r\u1eb7ng tre", "label": "r\u1eb7ng tre", "shape": "dot", "title": "r\u1eb7ng tre"}, {"color": "#97C2FC", "id": "m\u1ed9t con x\u00f3m cu\u1ed5i l\u00e0ng \u0111\u00f4ng x\u00e1", "label": "m\u1ed9t con x\u00f3m cu\u1ed5i l\u00e0ng \u0111\u00f4ng x\u00e1", "shape": "dot", "title": "m\u1ed9t con x\u00f3m cu\u1ed5i l\u00e0ng \u0111\u00f4ng x\u00e1"}, {"color": "#97C2FC", "id": "khoai", "label": "khoai", "shape": "dot", "title": "khoai"}, {"color": "#97C2FC", "id": "b\u1ebfp", "label": "b\u1ebfp", "shape": "dot", "title": "b\u1ebfp"}, {"color": "#97C2FC", "id": "n\u1ed3i khoai", "label": "n\u1ed3i khoai", "shape": "dot", "title": "n\u1ed3i khoai"}, {"color": "#97C2FC", "id": "\u00f4ng", "label": "\u00f4ng", "shape": "dot", "title": "\u00f4ng"}]);
+                  edges = new vis.DataSet([{"arrows": "to", "from": "m\u1ee5 ngh", "label": "ngo\u1ea3nh tr\u00f4ng", "title": "ngo\u1ea3nh tr\u00f4ng", "to": "d\u1eadu"}, {"arrows": "to", "from": "d\u1eadu", "label": "answers", "title": "answers", "to": "the dog was bought in l\u1ea7u cai"}, {"arrows": "to", "from": "d\u1eadu", "label": "kh\u00f4ng th\u00e8m mua b\u00e1n", "title": "kh\u00f4ng th\u00e8m mua b\u00e1n", "to": "g\u00ec n\u1eefa"}, {"arrows": "to", "from": "d\u1eadu", "label": "\u0111i n\u1ea5u", "title": "\u0111i n\u1ea5u", "to": "ch\u00e1o"}, {"arrows": "to", "from": "d\u1eadu", "label": "c\u00e1m \u01a1n", "title": "c\u00e1m \u01a1n", "to": "h\u00e0ng x\u00f3m"}, {"arrows": "to", "from": "d\u1eadu", "label": "c\u1ea3m \u0111\u1ed9ng", "title": "c\u1ea3m \u0111\u1ed9ng", "to": "nh\u1eefng gi\u1ecdt n\u01b0\u1edbc m\u1eaft"}, {"arrows": "to", "from": "d\u1eadu", "label": "d\u1eb7n", "title": "d\u1eb7n", "to": "th\u1eb1ng d\u1ea7n"}, {"arrows": "to", "from": "d\u1eadu", "label": "c\u1edfi d\u00e2y x\u00edch", "title": "c\u1edfi d\u00e2y x\u00edch", "to": "con ch\u00f3 c\u00e1i"}, {"arrows": "to", "from": "d\u1eadu", "label": "\u0111em", "title": "\u0111em", "to": "\u1ea5y v\u1ec1 \u0111\u00e2y v\u1edbi em"}, {"arrows": "to", "from": "d\u1eadu", "label": "c\u00f3 \u00fd h\u1ed1i", "title": "c\u00f3 \u00fd h\u1ed1i", "to": "m\u00ecnh \u0111\u00e3 n\u00f3i d\u1ed1i tr\u1ebb con"}, {"arrows": "to", "from": "d\u1eadu", "label": "n\u00f3i", "title": "n\u00f3i", "to": "h\u1ec5 c \u1ee5 ngh\u0129 b\u1eb1ng l\u00f2ng \u0111\u1ec3 cho ch\u1ecb con v\u1ec1 nh\u00e0 v\u00e0i h\u00f4m"}, {"arrows": "to", "from": "d\u1eadu", "label": "d\u1eb7n", "title": "d\u1eb7n", "to": "th\u1eb1ng d\u1ea7n ng\u1ed3i coi c\u00e1i t\u1ec9u"}, {"arrows": "to", "from": "d\u1eadu", "label": "c\u1edfi", "title": "c\u1edfi", "to": "d\u00e2y x\u00edch l\u00f4i con ch\u00f3 c\u00e1i"}, {"arrows": "to", "from": "d\u1eadu", "label": "xin l\u1ed7i", "title": "xin l\u1ed7i", "to": "hai \u00f4ng"}, {"arrows": "to", "from": "d\u1eadu", "label": "kh\u00f4ng d\u00e1m", "title": "kh\u00f4ng d\u00e1m", "to": "\u0111\u1ed1i l\u00fd s\u1ef1 v\u1edbi c\u00e1c \u00f4ng"}, {"arrows": "to", "from": "d\u1eadu", "label": "h\u1ecfi", "title": "h\u1ecfi", "to": "ti\u1ec1n h\u00e0ng \u0111\u1ed9i"}, {"arrows": "to", "from": "d\u1eadu", "label": "b\u1eaft", "title": "b\u1eaft", "to": "\u0111\u00e0n ch\u00f3 con"}, {"arrows": "to", "from": "d\u1eadu", "label": "n\u00f3i", "title": "n\u00f3i", "to": "b\u1ed1n con ch\u00f3 con \u0111\u1ec1u bi\u1ebft \u0103n"}, {"arrows": "to", "from": "d\u1eadu", "label": "b\u00e1n", "title": "b\u00e1n", "to": "c\u1ea3 con l\u1eabn ch\u00f3 v\u00e0 hai g\u00e1nh khoai"}, {"arrows": "to", "from": "d\u1eadu", "label": "kh\u00f3c", "title": "kh\u00f3c", "to": "tru tr\u00e9o"}, {"arrows": "to", "from": "d\u1eadu", "label": "is silent", "title": "is silent", "to": "in response to d\u1ea7n"}, {"arrows": "to", "from": "d\u1eadu", "label": "has a sad face", "title": "has a sad face", "to": "s\u1ea7u th\u1ea3m"}, {"arrows": "to", "from": "d\u1eadu", "label": "seeks help from", "title": "seeks help from", "to": "hai c\u1ee5"}, {"arrows": "to", "from": "d\u1eadu", "label": "is in a difficult situation", "title": "is in a difficult situation", "to": "t\u00fang qu\u00e1"}, {"arrows": "to", "from": "d\u1eadu", "label": "agrees to sell", "title": "agrees to sell", "to": "\u0111\u1ee9a con g\u00e1i"}, {"arrows": "to", "from": "d\u1eadu", "label": "is similar to", "title": "is similar to", "to": "d\u1eadu"}, {"arrows": "to", "from": "d\u1eadu", "label": "ng\u1ed3i", "title": "ng\u1ed3i", "to": "d\u01b0\u1edbi m\u1ed9t g\u1ed1c b\u00e0ng"}, {"arrows": "to", "from": "d\u1eadu", "label": "ch\u1edd", "title": "ch\u1edd", "to": "quan h\u1ecfi \u0111\u1ebfn"}, {"arrows": "to", "from": "d\u1eadu", "label": "\u0111\u01b0\u1ee3c bi\u1ebft", "title": "\u0111\u01b0\u1ee3c bi\u1ebft", "to": "c\u1eeda c\u00f4ng"}, {"arrows": "to", "from": "c\u00f4 ta", "label": "c\u1ed1 \u0111\u1ee9ng l\u00ean", "title": "c\u1ed1 \u0111\u1ee9ng l\u00ean", "to": "con"}, {"arrows": "to", "from": "\u0111\u00f4ng x\u00e1", "label": "v\u1edbi", "title": "v\u1edbi", "to": "\u0111o\u00e0i th\u00f4n"}, {"arrows": "to", "from": "bi\u00ean l\u1ec7nh", "label": "ch\u1ea1y \u0111\u1ebfn", "title": "ch\u1ea1y \u0111\u1ebfn", "to": "d\u1eadu"}, {"arrows": "to", "from": "ngh\u0129", "label": "refuses to help", "title": "refuses to help", "to": "d\u1eadu"}, {"arrows": "to", "from": "ngh\u0129", "label": "suggests selling", "title": "suggests selling", "to": "\u0111\u1ee9a con g\u00e1i"}, {"arrows": "to", "from": "l\u00fd tr\u01b0\u1edfng \u0111\u00f4ng x\u00e1", "label": "c\u1edfi tr\u00f3i cho", "title": "c\u1edfi tr\u00f3i cho", "to": "d\u1eadu"}, {"arrows": "to", "from": "cai l\u1ec7", "label": "hu\u00fdch th\u00eam", "title": "hu\u00fdch th\u00eam", "to": "d\u1eadu"}, {"arrows": "to", "from": "n\u1ebfp nh\u00e0 tranh", "label": "n\u1ea5p d\u01b0\u1edbi", "title": "n\u1ea5p d\u01b0\u1edbi", "to": "r\u1eb7ng tre"}, {"arrows": "to", "from": "n\u1ebfp nh\u00e0 tranh", "label": "k\u00edn \u0111\u00e1o n\u00e1u trong", "title": "k\u00edn \u0111\u00e1o n\u00e1u trong", "to": "m\u1ed9t con x\u00f3m cu\u1ed5i l\u00e0ng \u0111\u00f4ng x\u00e1"}, {"arrows": "to", "from": "con", "label": "\u0111\u00e8o \u0111\u1ebdo c\u1eafp", "title": "\u0111\u00e8o \u0111\u1ebdo c\u1eafp", "to": "c\u00f4 ta"}, {"arrows": "to", "from": "con", "label": "tra n\u1ed3i", "title": "tra n\u1ed3i", "to": "khoai"}, {"arrows": "to", "from": "con", "label": "xin l\u1eeda", "title": "xin l\u1eeda", "to": "b\u1ebfp"}, {"arrows": "to", "from": "con", "label": "lu\u1ed9c ch\u00edn", "title": "lu\u1ed9c ch\u00edn", "to": "n\u1ed3i khoai"}, {"arrows": "to", "from": "con", "label": "s\u1ee3", "title": "s\u1ee3", "to": "\u00f4ng"}, {"arrows": "to", "from": "\u00f4ng", "label": "tr\u00f3i", "title": "tr\u00f3i", "to": "d\u1eadu"}]);
+
+                  nodeColors = {};
+                  allNodes = nodes.get({ returnType: "Object" });
+                  for (nodeId in allNodes) {
+                    nodeColors[nodeId] = allNodes[nodeId].color;
+                  }
+                  allEdges = edges.get({ returnType: "Object" });
+                  // adding nodes and edges to the graph
+                  data = {nodes: nodes, edges: edges};
+
+                  var options = {"physics": {"forceAtlas2Based": {"gravitationalConstant": -50, "centralGravity": 0.01, "springLength": 100, "springConstant": 0.08}, "minVelocity": 0.75, "solver": "forceAtlas2Based"}};
+
+                  
+
+
+                  
+
+                  network = new vis.Network(container, data, options);
+
+                  
+
+                  
+
+                  
+
+
+                  
+
+                  return network;
+
+              }
+              drawGraph();
+        </script>
+    </body>
+</html>
